@@ -62,3 +62,6 @@ next-env.d.ts
 /public/memoir-preview/
 /leg/
 /leg-extracted/
+
+.vercel
+.env*
