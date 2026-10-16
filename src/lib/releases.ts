@@ -29,7 +29,7 @@ export type Release = {
   // "Pre-save" becomes "Listen now" on release day without a new deploy.
   // Pages that read releases revalidate hourly (see getReleases callers).
   releaseDate?: string;
-  afterRelease?: Partial<Pick<Release, "dateLabel" | "description" | "links">>;
+  afterRelease?: Partial<Pick<Release, "dateLabel" | "description" | "links" | "youtubeId">>;
 };
 
 // Order is computed by getReleases(): the newest song that is out leads;
@@ -55,8 +55,16 @@ const allReleases: Release[] = [
     ],
     afterRelease: {
       dateLabel: "New song · Out now · October 16, 2026",
-      description: "The first Fireflies in the Night song. Out now on Spotify, Apple Music and everywhere you listen.",
+      description: "The first Fireflies in the Night song. The official lyric video is out now.",
+      // Approved Oct 16, 2026: link straight to the YouTube video, not the
+      // DistroKid pre-save page — DistroKid was still showing Spotify as
+      // "Available Soon" at last check, so that claim can't go out yet.
+      youtubeId: "dGp6rxeBXFo",
       links: [
+        {
+          label: "Watch Full Music Video",
+          href: "https://www.youtube.com/watch?v=dGp6rxeBXFo",
+        },
         {
           label: "Listen now",
           href: "https://distrokid.com/hyperfollow/ahmadabrar/two-cups-of-tea",

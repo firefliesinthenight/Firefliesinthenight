@@ -19,6 +19,10 @@ export const revalidate = 3600;
 function releaseSlidesFor(currentRelease: Release | undefined): FeaturedSlide[] {
   if (!currentRelease) return [];
   const upcoming = currentRelease.status === "upcoming";
+  // On release day, lead with the video itself (approved Oct 16, 2026) rather
+  // than a streaming claim — don't name Spotify until it's actually live
+  // there, not just "Available Soon" on the DistroKid pre-save page.
+  const hasVideo = !upcoming && Boolean(currentRelease.youtubeId);
   return [
     {
       eyebrow: upcoming ? "New Song" : "Out Now",
@@ -26,10 +30,14 @@ function releaseSlidesFor(currentRelease: Release | undefined): FeaturedSlide[] 
       description: upcoming
         ? `${currentRelease.dateLabel.replace("New song · ", "Out ")}. Pre-save it now.`
         : currentRelease.kind === "song"
-          ? "Out now on Spotify, Apple Music and everywhere you listen."
+          ? "The official video is out now."
           : "Ahmad's latest release — watch the video now.",
-      ctaLabel: upcoming ? "Pre-save" : "Listen now",
-      ctaHref: "/music",
+      ctaLabel: upcoming ? "Pre-save" : hasVideo ? "Watch Full Music Video" : "Listen now",
+      ctaHref: upcoming
+        ? "/music"
+        : hasVideo
+          ? `https://www.youtube.com/watch?v=${currentRelease.youtubeId}`
+          : "/music",
     },
   ];
 }
