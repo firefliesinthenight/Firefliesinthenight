@@ -118,8 +118,8 @@ export default function Home() {
               label="Featured essay"
               title="Movement Was My Oxygen"
               description="The opening essay — where this collection starts."
-              ctaLabel="Visual Essays"
-              ctaHref="/in-search-of-beauty/movement-was-my-oxygen"
+              ctaLabel="Watch visual essay"
+              ctaHref="/in-search-of-beauty/movement-was-my-oxygen#visual-essay"
               note="Personal reflections, stories and ideas."
             />
           </SectionCard>

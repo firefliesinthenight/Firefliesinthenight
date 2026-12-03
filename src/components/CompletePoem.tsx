@@ -39,8 +39,8 @@ const stanzaPairs: { left: string[]; right: string[] }[] = [
     right: [
       "Kiraman Katibeen — catching it all on film",
       "Every whim, every hymn, every sin",
-      "But still therein remains a flickering",
-      "Dim light I carry within",
+      "But still therein remains",
+      "a flickering dim light I carry within",
       "Ya Allah, shine light on these dreams that dimmed",
     ],
   },
@@ -81,9 +81,9 @@ export default function CompletePoem() {
         <div className="mt-16 flex flex-col items-center gap-8 text-center sm:mt-24">
           <div aria-hidden="true" className="h-px w-14 bg-gold-400/40" />
           <p className="font-display text-2xl italic text-cream-100 sm:text-3xl">
-            But still therein remains a flickering
+            But still therein remains
             <br />
-            dim light I carry within.
+            a flickering dim light I carry within.
           </p>
           <p className="font-display text-xl text-gold-400 sm:text-2xl">
             Ya Allah — shine light on these dreams that dimmed.

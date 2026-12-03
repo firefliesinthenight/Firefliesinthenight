@@ -134,12 +134,14 @@ export default function MovementWasMyOxygenPage() {
           The opening essay — where this collection starts.
         </p>
 
-        <EpisodeVideo
-          episodeLabel="Through the Storms — Episode 03"
-          title="Movement Was My Oxygen"
-          videoUrl={null}
-          youtubeId="4pZ2X87npEE"
-        />
+        <div id="visual-essay" className="scroll-mt-32">
+          <EpisodeVideo
+            episodeLabel="Through the Storms — Episode 03"
+            title="Movement Was My Oxygen"
+            videoUrl={null}
+            youtubeId="4pZ2X87npEE"
+          />
+        </div>
 
         <div className="mt-10 flex max-w-prose flex-col gap-5 font-body text-lg leading-loose text-cream-200">
           {paragraphs.map((paragraph, i) => (
