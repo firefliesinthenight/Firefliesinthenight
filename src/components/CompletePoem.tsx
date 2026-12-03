@@ -80,7 +80,7 @@ export default function CompletePoem() {
 
         <div className="mt-16 flex flex-col items-center gap-8 text-center sm:mt-24">
           <div aria-hidden="true" className="h-px w-14 bg-gold-400/40" />
-          <p className="font-display text-2xl italic text-cream-100 sm:text-3xl">
+          <p className="font-display text-[clamp(1.125rem,5.6vw,1.5rem)]/[1.4] italic text-cream-100 sm:text-3xl">
             But still therein remains
             <br />
             a flickering dim light I carry within.
