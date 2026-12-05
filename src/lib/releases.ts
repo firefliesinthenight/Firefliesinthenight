@@ -79,7 +79,7 @@ const allReleases: Release[] = [
     status: "released",
     releaseDate: "2026-12-04T00:56:00-05:00",
     dateLabel: "Song \u00b7 December 4, 2026",
-    youtubeId: "h8tgZmUS7jg",
+    youtubeId: "_F0XsLeRotE",
     description: "“She would call me her Rock of Gibraltar.”",
     links: [],
   },
