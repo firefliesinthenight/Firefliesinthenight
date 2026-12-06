@@ -284,7 +284,7 @@ const allReleases: Release[] = [
     releaseDate: "2026-10-23T00:00:00-04:00",
     dateLabel: "New song · Friday, October 23, 2026",
     cover: "/images/releases/beauty-in-the-fade.jpg",
-    youtubeId: "9xuT-VCSSmU",
+    youtubeId: "H7WcDWZDolM",
     links: [
       {
         label: "Pre-save on Spotify",
