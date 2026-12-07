@@ -25,16 +25,23 @@ export async function POST(request: Request) {
   // Always try to persist the message first, so it shows up in /admin even
   // if email delivery isn't configured or fails. This should never block
   // the response on its own.
+  // Skipped when no database is connected (no POSTGRES_URL), so email alone works.
   let saved = false;
-  try {
-    await saveMessage({ name, email, message, about: aboutValue });
-    saved = true;
-  } catch (err) {
-    console.error("Contact form: failed to save message to database:", err);
+  if (process.env.POSTGRES_URL) {
+    try {
+      await saveMessage({ name, email, message, about: aboutValue });
+      saved = true;
+    } catch (err) {
+      console.error("Contact form: failed to save message to database:", err);
+    }
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
+  // Must be an address on a domain verified in the Resend account, e.g.
+  // "Fireflies in the Night <fireflies@wolfventuresnj.com>". Resend's test
+  // sender only delivers to the Resend account's own address.
+  const from = process.env.CONTACT_FROM_EMAIL?.trim() || "Fireflies in the Night <onboarding@resend.dev>";
 
   if (!apiKey || !to) {
     if (saved) return NextResponse.json({ ok: true });
@@ -52,7 +59,7 @@ export async function POST(request: Request) {
 
   try {
     const { error } = await resend.emails.send({
-      from: "Fireflies in the Night <onboarding@resend.dev>",
+      from,
       to,
       replyTo: email,
       subject,
