@@ -6,3 +6,11 @@ export const socialLinks: { label: string; href: string }[] = [
   { label: "Instagram", href: "https://www.instagram.com/firefliesinthenight2/" },
   { label: "TikTok", href: "https://www.tiktok.com/@firefliesbyahmad" },
 ];
+
+// Opens the channel with YouTube's "Subscribe?" confirmation already showing.
+export const youtubeSubscribeUrl =
+  "https://www.youtube.com/@FirefliesintheNight?sub_confirmation=1";
+
+// Public YouTube playlists the site points people to.
+export const fullSongsPlaylistUrl = "https://www.youtube.com/playlist?list=PLU2UbXXjoHRM";
+export const firesideTalksPlaylistUrl = "https://www.youtube.com/playlist?list=PLeCDhpn9RugU";

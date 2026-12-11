@@ -13,6 +13,7 @@ export type NavLink = {
 export const navLinks: NavLink[] = [
   { label: "Latest", href: "/latest" },
   { label: "Music", href: "/music" },
+  { label: "Podcast", href: "/podcast" },
   { label: "In Search of Beauty", href: "/in-search-of-beauty", lines: ["In Search", "of Beauty"] },
   { label: "Sitting with Buyahka", href: "/sitting-with-buyahka", lines: ["Sitting with", "Buyahka"] },
   { label: "Community", href: "/community" },
