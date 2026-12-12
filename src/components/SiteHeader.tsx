@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { navLinks } from "@/lib/nav";
 import Container from "./Container";
+import SubscribeButton from "./SubscribeButton";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -88,7 +89,7 @@ export default function SiteHeader() {
                     <Link
                       href={link.href}
                       aria-current={active ? "page" : undefined}
-                      className={`group flex flex-col items-center px-2.5 font-nav text-[13px] font-medium uppercase leading-[1.4] tracking-[0.16em] transition-colors [text-shadow:0_1px_10px_rgba(0,0,0,0.7)] xl:px-5 ${
+                      className={`group flex flex-col items-center px-1.5 font-nav text-[12px] font-medium uppercase leading-[1.4] tracking-[0.12em] xl:text-[13px] xl:tracking-[0.16em] transition-colors [text-shadow:0_1px_10px_rgba(0,0,0,0.7)] xl:px-3.5 2xl:px-5 ${
                         active ? "text-gold-300" : "text-cream-100 hover:text-gold-300"
                       }`}
                     >
@@ -116,24 +117,31 @@ export default function SiteHeader() {
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md text-cream-100 hover:text-gold-300"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          {open ? (
-            <svg viewBox="0 0 24 24" fill="none" strokeWidth={2} stroke="currentColor" className="h-6 w-6" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" fill="none" strokeWidth={2} stroke="currentColor" className="h-6 w-6" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
-            </svg>
-          )}
-        </button>
+        <div className="ml-2 hidden shrink-0 lg:block xl:ml-3">
+          <SubscribeButton compactBelow2xl />
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <SubscribeButton />
+          <button
+            type="button"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md text-cream-100 hover:text-gold-300"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            {open ? (
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth={2} stroke="currentColor" className="h-6 w-6" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth={2} stroke="currentColor" className="h-6 w-6" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+              </svg>
+            )}
+          </button>
+        </div>
       </Container>
 
       {open && (

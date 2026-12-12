@@ -7,6 +7,7 @@ const routes = [
   "",
   "/latest",
   "/music",
+  "/podcast",
   "/in-search-of-beauty",
   "/in-search-of-beauty/movement-was-my-oxygen",
   "/sitting-with-buyahka",

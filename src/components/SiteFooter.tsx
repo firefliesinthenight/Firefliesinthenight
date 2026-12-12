@@ -2,10 +2,16 @@ import Link from "next/link";
 import { navLinks } from "@/lib/nav";
 import { socialLinks } from "@/lib/social";
 import Container from "./Container";
+import EmailSignup from "./EmailSignup";
 
 export default function SiteFooter() {
   return (
     <footer className="border-t border-night-700/60 bg-night-950">
+      <Container className="border-b border-night-700/40 py-8">
+        <div className="max-w-xl">
+          <EmailSignup compact />
+        </div>
+      </Container>
       <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-lg text-cream-100">Fireflies in the Night</p>

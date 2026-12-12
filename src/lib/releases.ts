@@ -7,8 +7,9 @@
 // `youtubeId` is optional so an "upcoming" entry can be announced before a
 // video exists (renders a "Coming soon" slot instead of a player).
 //
-// `links` is deliberately empty until real streaming URLs (Spotify, Apple
-// Music, etc.) are supplied — never guess at those, a wrong link sends
+// `links` stays empty until real streaming URLs (Spotify, Apple Music,
+// etc.) are confirmed — the ones here were copied from each song's public
+// DistroKid HyperFollow page on Dec 11, 2026. Never guess at those, a wrong link sends
 // people to the wrong place. The page falls back to "coming soon" until
 // they're added here.
 export type Release = {
@@ -235,7 +236,10 @@ const allReleases: Release[] = [
     dateLabel: "Song \u00b7 November 1, 2026",
     youtubeId: "OhaHTF05Oec",
     description: "“I wanted sunshine. God said there must be rain.”",
-    links: [],
+    links: [
+      { label: "Spotify", href: "https://open.spotify.com/album/7iS1duxHoe27Gyj6M55Xm2" },
+      { label: "Apple Music", href: "https://music.apple.com/us/album/whispers-in-the-wind-single/6822328493" },
+    ],
   },
   {
     slug: "bandit",
@@ -246,7 +250,10 @@ const allReleases: Release[] = [
     dateLabel: "Song \u00b7 October 30, 2026",
     youtubeId: "00EoVXx4Ptk",
     description: "“How am I not the bandit?”",
-    links: [],
+    links: [
+      { label: "Spotify", href: "https://open.spotify.com/album/52p3Nwby2FmrMolTADRUqN" },
+      { label: "Apple Music", href: "https://music.apple.com/us/album/bandit-single/6822269368" },
+    ],
   },
   {
     slug: "two-cups-of-tea",
@@ -281,6 +288,8 @@ const allReleases: Release[] = [
           label: "Listen now",
           href: "https://distrokid.com/hyperfollow/ahmadabrar/two-cups-of-tea",
         },
+        { label: "Spotify", href: "https://open.spotify.com/album/0a5K8sUIKY91JpQcb62kZK" },
+        { label: "Apple Music", href: "https://music.apple.com/us/album/two-cups-of-tea-single/6821772490" },
       ],
     },
   },
@@ -306,6 +315,8 @@ const allReleases: Release[] = [
           label: "Listen now",
           href: "https://distrokid.com/hyperfollow/ahmadabrar/beauty-in-the-fade",
         },
+        { label: "Spotify", href: "https://open.spotify.com/album/69yNy8dy5MjfcmS2ZOIxuj" },
+        { label: "Apple Music", href: "https://music.apple.com/us/album/beauty-in-the-fade-single/6821780946" },
       ],
     },
   },
@@ -323,11 +334,14 @@ const allReleases: Release[] = [
   {
     slug: "dim-light-v2",
     kind: "song",
-    title: "Dim Light V2",
+    title: "Dim Light",
     status: "released",
     dateLabel: "October 2026",
     youtubeId: "jupW8pI1jY4",
-    links: [],
+    links: [
+      { label: "Spotify", href: "https://open.spotify.com/album/569avH4OBzAPRS8O3jMjQu" },
+      { label: "Apple Music", href: "https://music.apple.com/us/album/dim-light-single/6817234305" },
+    ],
   },
 ];
 
