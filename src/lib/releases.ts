@@ -86,13 +86,14 @@ const allReleases: Release[] = [
   },
   {
     // The Family Version: the I Adore Her cut built on the real Nikah and
-    // Walima footage. Shows "Coming soon" until its YouTube upload exists;
-    // then set youtubeId and flip status to "released".
+    // Walima footage.
     slug: "i-adore-her-family-version",
     kind: "video",
     title: "I Adore Her (The Family Version)",
-    status: "upcoming",
-    dateLabel: "Video · The Family Version",
+    status: "released",
+    releaseDate: "2026-12-14T19:00:00-05:00",
+    dateLabel: "Video \u00b7 December 14, 2026",
+    youtubeId: "aJhg66A93ns",
     description: "The same song, told with our real wedding footage.",
     links: [],
   },
