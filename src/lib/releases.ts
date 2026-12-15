@@ -85,6 +85,19 @@ const allReleases: Release[] = [
     links: [],
   },
   {
+    // The Family Version: the I Adore Her cut built on the real Nikah and
+    // Walima footage.
+    slug: "i-adore-her-family-version",
+    kind: "video",
+    title: "I Adore Her (The Family Version)",
+    status: "released",
+    releaseDate: "2026-12-14T19:00:00-05:00",
+    dateLabel: "Video \u00b7 December 14, 2026",
+    youtubeId: "aJhg66A93ns",
+    description: "The same song, told with our real wedding footage.",
+    links: [],
+  },
+  {
     slug: "the-creator-and-the-created",
     kind: "song",
     title: "The Creator & The Created",
