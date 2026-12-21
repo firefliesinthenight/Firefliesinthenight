@@ -5,6 +5,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import EmailSignup from "@/components/EmailSignup";
 import SubscribeButton from "@/components/SubscribeButton";
 import { firesideTalksPlaylistUrl } from "@/lib/social";
+import { episodes } from "@/lib/episodes";
 
 export const metadata: Metadata = {
   title: "Podcast — Fireside Talks",
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
     "Ahmad Abrar talks by the fire about the life behind the songs: family, marriage, faith, work, and starting over.",
 };
 
-// The introduction talk is the first fireside piece; new episodes go into
-// the "Fireside Talks | Ahmad Abrar" YouTube playlist, linked below, so this
-// page never goes stale between site updates.
+// Episodes (src/lib/episodes.ts) lead, newest first; the introduction talk
+// follows as the first fireside piece. The "Fireside Talks | Ahmad Abrar"
+// YouTube playlist, linked below, always has every episode.
 const introVideoId = "1g0i20Cd4RY";
 
 export default function PodcastPage() {
@@ -26,7 +27,27 @@ export default function PodcastPage() {
       />
 
       <div className="mt-10 max-w-3xl sm:mt-14">
-        <p className="font-nav text-[12px] uppercase tracking-[0.16em] text-gold-400">Start here</p>
+        {episodes.length > 0 && (
+          <section aria-labelledby="episodes-heading" className="mb-14">
+            <p className="font-nav text-[12px] uppercase tracking-[0.16em] text-gold-400" id="episodes-heading">
+              Episodes
+            </p>
+            <ul className="mt-4 space-y-12">
+              {episodes.map((ep) => (
+                <li key={ep.youtubeId}>
+                  <h2 className="font-display text-2xl text-cream-100">{ep.title}</h2>
+                  <p className="mt-1 text-sm text-cream-300/80">{ep.dateLabel}</p>
+                  {ep.description && <p className="mt-2 text-cream-200">{ep.description}</p>}
+                  <div className="mt-4">
+                    <YouTubeEmbed youtubeId={ep.youtubeId} title={`${ep.title} — Fireside Talks`} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p className="font-nav text-[12px] uppercase tracking-[0.16em] text-gold-400">Where it started</p>
         <h2 className="mt-2 font-display text-2xl text-cream-100">I&apos;ve Never Grabbed the Microphone</h2>
         <div className="mt-4">
           <YouTubeEmbed youtubeId={introVideoId} title="I've Never Grabbed the Microphone — Fireside Talks" />
