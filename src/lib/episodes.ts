@@ -16,7 +16,7 @@ export const episodes: Episode[] = [
   {
     title: "Who Carries the Carriers",
     dateLabel: "December 17, 2026",
-    youtubeId: "_3FQPILg2Qw",
+    youtubeId: "NJ6eWniJ2AE",
     description: "The people who hold everyone else up, and who holds them.",
   },
 ];
