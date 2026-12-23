@@ -234,7 +234,7 @@ const allReleases: Release[] = [
     status: "released",
     releaseDate: "2026-11-01T00:42:00-05:00",
     dateLabel: "Song \u00b7 November 1, 2026",
-    youtubeId: "OhaHTF05Oec",
+    youtubeId: "y9Gsd6oaWyg",
     description: "“I wanted sunshine. God said there must be rain.”",
     links: [
       { label: "Spotify", href: "https://open.spotify.com/album/7iS1duxHoe27Gyj6M55Xm2" },
